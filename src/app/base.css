@@ -1,0 +1,17 @@
+/* Temporary baseline for Phase 1. Visual design will be reviewed in Phase 2. */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+main {
+  padding: 2rem;
+}
+
+.profile-links {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
