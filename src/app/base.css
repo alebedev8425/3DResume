@@ -282,6 +282,74 @@ main {
   margin: 0.25rem 0 0;
 }
 
+.contact-form {
+  max-width: 39rem;
+}
+
+.contact-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.contact-fields label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 550;
+}
+
+.contact-fields .message-field {
+  grid-column: 1 / -1;
+}
+
+.contact-fields input,
+.contact-fields textarea,
+.contact-form button {
+  min-height: 2.75rem;
+  border-radius: 0.45rem;
+  font: inherit;
+}
+
+.contact-fields input,
+.contact-fields textarea {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgb(254 223 207 / 42%);
+  background: rgb(17 11 22 / 46%);
+  color: var(--text);
+}
+
+.contact-fields textarea {
+  resize: vertical;
+}
+
+.contact-form button {
+  padding: 0.6rem 1.1rem;
+  margin-top: 1.25rem;
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: #2a1820;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-form button:hover:enabled {
+  background: #ffd8c0;
+}
+
+.contact-form button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.contact-status {
+  margin: 0.75rem 0 0;
+  color: var(--body-text);
+}
+
+.contact-status:empty {
+  margin: 0;
+}
 
 @media (max-width: 37.5rem) {
   .intro {
@@ -293,7 +361,8 @@ main {
     display: grid;
   }
 
-  .skills-list {
+  .skills-list,
+  .contact-fields {
     grid-template-columns: 1fr;
   }
 }
