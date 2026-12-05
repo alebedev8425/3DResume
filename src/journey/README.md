@@ -1,7 +1,5 @@
 # Journey boundary
 
-Reserved for Phase 3: resume scroll measurements, active-section tracking, progress targets, and camera continuity during inline expansion or resizing.
+The résumé page calls `useScrollJourney` with its main element. It reads the section positions and publishes a target from 0 to 1 along with the active section. The scene reads both values from a ref.
 
-This module will interpret page position independently of an environment's geometry and camera route. The scene will interpret its progress targets using its own route.
-
-No scroll handlers, camera contract, or animation loop is implemented in Phase 1.
+When a disclosure or resize moves the sections, the mapping adds a waypoint at the current progress and anchors later scrolling around it. Editing text and résumé entries keeps working through the same section IDs. Add a new ID to the hook's section list when adding a top-level section.

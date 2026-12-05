@@ -1,7 +1,7 @@
 # Scene boundary
 
-Reserved for Phase 3 onward: the shared React Three Fiber scene host and replaceable environments. No canvas or scene behavior is implemented in Phase 1.
+`SceneHost` loads the React Three Fiber canvas separately from the résumé. `sceneInputs.ts` defines the inputs shared by environments: the journey snapshot, motion preference, and lighting selection.
 
-Each environment will own its geometry/models, camera route, lighting, environmental animation, and mobile settings. It must not depend on resume text or DOM layout.
+`GlideCamera` smooths the route position over time and takes a function that samples the scene's camera position and look target. The diagnostic environment uses that interface with a curved route at pedestrian height.
 
-The shared input contract will be discussed before implementation. See `PROJECT_PLAN.md` at the project root.
+Each environment owns its geometry, camera route, and lighting. The diagnostic preview holds a still camera for reduced motion and uses the page gradient when WebGL fails to initialize.
