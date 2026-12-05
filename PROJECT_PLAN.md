@@ -156,14 +156,14 @@ Metrics from resumes should be faithfully qualified, not broadened when merging 
 
 These values are supplied by the resumes. The verified public source links are [ARC-AGI](https://github.com/alebedev8425/arcagi-aws), [iFINANCE](https://github.com/alebedev8425/iFINANCEAPP), and [AI Investor System](https://github.com/alebedev8425/AI_Investor_System). The public GitHub profile search did not identify clear matches for the HPC or file-system projects.
 
-### Source files (local references, not deployed paths)
+### Source résumés
 
-- `/Users/alexanderlebedev/Downloads/Resume ML.pdf`
-- `/Users/alexanderlebedev/Downloads/Resume SWE.pdf` — primary downloadable resume
-- `/Users/alexanderlebedev/Downloads/ResumeA.pdf`
-- `/Users/alexanderlebedev/Downloads/Resume Salesforce.pdf`
-- `/Users/alexanderlebedev/Downloads/Resume Apps.pdf`
-- `/Users/alexanderlebedev/Downloads/Resume Apple.pdf`
+- `Resume ML.pdf`
+- `Resume SWE.pdf`, the source for the [downloadable résumé](public/alexander-lebedev-resume.pdf)
+- `ResumeA.pdf`
+- `Resume Salesforce.pdf`
+- `Resume Apps.pdf`
+- `Resume Apple.pdf`
 
 Extracted text and reference renders are in `work/resume-review/`. Those files are research intermediates and must not be included automatically in the public site.
 
