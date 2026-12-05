@@ -42,11 +42,115 @@ a {
   white-space: nowrap;
 }
 
+.site-backdrop,
+.scene-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.site-backdrop {
+  background:
+    linear-gradient(90deg, rgb(15 11 23 / 30%), transparent 70%),
+    radial-gradient(ellipse at 102% 65%, rgb(178 84 60 / 60%), transparent 54%),
+    radial-gradient(ellipse at 75% 92%, #592b3e, transparent 67%),
+    linear-gradient(159deg, #191724, #281a2a 60%, #1a111d);
+}
+
+.site-backdrop::before {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 0% 68%, rgb(165 37 124 / 40%), transparent 55%),
+    radial-gradient(ellipse at 100% 60%, rgb(26 99 156 / 42%), transparent 54%),
+    linear-gradient(160deg, #100e28, #1d1538 68%, #120f26);
+  opacity: 0;
+  transition: opacity 700ms ease;
+  content: '';
+}
+
+.site-backdrop[data-lighting='night']::before {
+  opacity: 1;
+}
+
+.scene-still,
+.scene-still img {
+  position: absolute;
+  inset: 0;
+}
+
+.scene-still,
+.scene-backdrop {
+  opacity: 0;
+}
+
+.scene-still[data-ready='true'],
+.scene-backdrop[data-ready='true'] {
+  opacity: 1;
+  transition: opacity 380ms ease;
+}
+
+.scene-still img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 380ms ease;
+}
+
+.scene-still img[data-visible='true'] {
+  opacity: 1;
+}
+
+.scene-still::after,
+.scene-backdrop::after {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 46% 44%, rgb(15 10 22 / 46%) 18%, transparent 95%),
+    linear-gradient(0deg, rgb(17 10 22 / 46%), rgb(17 10 22 / 18%));
+  content: '';
+}
 
 main {
   position: relative;
 }
 
+.lighting-toggle {
+  position: fixed;
+  z-index: 2;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(255 233 224 / 55%);
+  border-radius: 50%;
+  color: #fff2eb;
+  background: rgb(23 15 34 / 86%);
+  cursor: pointer;
+}
+
+.lighting-toggle:hover {
+  border-color: var(--accent);
+  background: #33203b;
+}
+
+.lighting-toggle[aria-pressed='true'] {
+  border-color: #e1a7ef;
+  color: #ffe0fa;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-backdrop::before,
+  .scene-still[data-ready='true'],
+  .scene-still img,
+  .scene-backdrop[data-ready='true'] {
+    transition: none;
+  }
+}
 
 .reading-column {
   width: min(var(--reading-width), calc(100% - 2 * var(--gutter)));
